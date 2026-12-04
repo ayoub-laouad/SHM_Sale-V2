@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>الأنشطة - الكشفية الحسنية المغربية فرع سلا</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="img/favicon-192.png">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <meta name="theme-color" content="#7E1891">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
@@ -162,6 +167,7 @@
             media.className = 'activity-media';
             const img = document.createElement('img');
             img.src = activityPhoto(a, 1); img.alt = a.title; img.className = 'activity-image'; img.loading = 'lazy';
+            if (a.imagePosition) img.style.objectPosition = a.imagePosition;
             media.appendChild(img);
             if (a.photos > 1) {
                 const count = document.createElement('span');
@@ -232,6 +238,7 @@
             const cover = document.getElementById('modal-image');
             cover.src = fullList[0];
             cover.alt = a.title;
+            cover.style.objectPosition = a.imagePosition || '';
             cover.onclick = () => openLightbox(fullList, 0);
 
             const gallery = document.getElementById('modal-gallery');
